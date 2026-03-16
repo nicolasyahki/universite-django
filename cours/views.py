@@ -6,6 +6,11 @@ from django.contrib.auth.decorators import login_required
 
 
 @login_required
+def liste_enseignants(request):
+    enseignants = Enseignant.objects.all()
+    return render(request, 'enseignant/liste_enseignants.html', {'enseignants': enseignants })
+
+@login_required
 def liste_cours(request):
     cours = Cours.objects.all()
     return render(request, 'cours/liste_cours.html', {'cours': cours})
