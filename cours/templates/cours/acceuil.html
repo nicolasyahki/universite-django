@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Accueil</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    background: white;
+    padding: 40px;
+    width: 420px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    margin-bottom: 20px;
+    color: #333;
+}
+
+p{
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+a{
+    display: inline-block;
+    margin: 8px;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    color: white;
+}
+
+.cours{
+    background: #2c7be5;
+}
+
+.deconnexion{
+    background: #dc3545;
+}
+
+.connexion{
+    background: #28a745;
+}
+
+a:hover{
+    opacity: 0.9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bienvenue dans l'application Université</h1>
+
+{% if user.is_authenticated %}
+
+<p>Bonjour <strong>{{ user.username }}</strong>, vous êtes connecté.</p>
+
+<a class="cours" href="{% url 'liste_cours' %}">Voir les cours</a>
+
+<a class="deconnexion" href="{% url 'deconnexion' %}">Se déconnecter</a>
+
+{% else %}
+
+<p>Vous n'êtes pas connecté.</p>
+
+<a class="connexion" href="{% url 'connexion' %}">Se connecter</a>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

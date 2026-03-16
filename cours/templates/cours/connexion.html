@@ -1,0 +1,90 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Connexion</title> 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 350px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #1c5980;
+        }
+
+        p[style*="color:red"] {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head> 
+<body> 
+    <h1>Connexion</h1> 
+    {% if message %} 
+        <p style="color:red;">{{ message }}</p> 
+    {% endif %} 
+    <form method="POST"> 
+        {% csrf_token %} 
+        <p> 
+            <label>Nom d'utilisateur :</label> 
+            <input type="text" name="username"> 
+        </p> 
+        <p> 
+            <label>Mot de passe :</label> 
+            <input type="password" name="password"> 
+        </p> 
+        <button type="submit">Se connecter</button> 
+    </form> 
+</body> 
+</html>

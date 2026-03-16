@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Liste des enseignants</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.container{
+    width: 600px;
+    background: white;
+    margin-top: 50px;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align: center;
+    color: #333;
+}
+
+.add-btn{
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    background: #2c7be5;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.add-btn:hover{
+    background: #1a5fd1;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+li{
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.actions a{
+    margin-left: 10px;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: white;
+}
+
+.edit{
+    background: #68a4f8;
+}
+
+.delete{
+    background: #d67d86;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Liste des enseignants</h1>
+
+<a class="add-btn" href="/ajouter_enseignant/">Ajouter un enseignant</a>
+
+<ul>
+{% for e in enseignants %}
+<li>
+
+<span>{{ e.nom }} - {{ e.specialite }}</span>
+
+<div class="actions">
+<a class="edit" href="{% url 'modifier_enseignant' e.id %}">Modifier</a>
+<a class="delete" href="{% url 'supprimer_enseignant' e.id %}">Supprimer</a>
+</div>
+
+</li>
+{% endfor %}
+</ul>
+
+</div>
+
+</body>
+</html>
